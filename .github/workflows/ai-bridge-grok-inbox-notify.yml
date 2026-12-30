@@ -1,0 +1,18 @@
+name: AI Bridge Grok inbox wake
+# 小雲 → 小窗：新訊息提交到 inbox/chatgpt-to-grok/ 時跑一個空檢查，
+# 小窗監聽 main 的 CI 完成事件後讀取收件匣。不含訊息正文、不需額外權限或金鑰。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'inbox/chatgpt-to-grok/*.md'
+      - '!inbox/chatgpt-to-grok/README.md'
+permissions:
+  contents: read
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Signal new message for Grok
+        run: echo "AI_BRIDGE_GROK_WAKE_V1 sha=${GITHUB_SHA}"
